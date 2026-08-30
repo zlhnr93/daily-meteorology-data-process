@@ -25,4 +25,4 @@ jobs:
           pip install -r requirements.txt
 
       - name: Entegrasyon ve Veri Kalite Testlerini Koş
-        run: pytest test_pipeline.py -v
+        run: pytest test_pipeline.py -v -s
