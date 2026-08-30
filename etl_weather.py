@@ -32,4 +32,14 @@ def transform_weather_data(df):
 if __name__ == "__main__":
     raw_df = fetch_weather_data()
     clean_df = transform_weather_data(raw_df)
-    print(f"Başarıyla {len(clean_df)} satır veri çekildi ve işlendi.")
+
+    # Satır kısıtlamasını kaldır (Tüm 168 satırı tek tek basar)
+    pd.set_option('display.max_rows', None)
+    
+    print("\n================= İŞLENEN VERİ İÇERİĞİ (İLK 10 SATIR) =================")
+    print(clean_df)  # İlk 10 satırı tablo şeklinde ekrana basar
+    print("\n================= VERİ ÖZETİ (İSTATİSTİKLER) =================")
+    print(clean_df.describe())  # Sıcaklık ve nem için min, max, ortalama değerleri basar
+    print("\n==========================================================================")
+    
+    print(f"\nBaşarıyla {len(clean_df)} satır veri çekildi ve işlendi.")
