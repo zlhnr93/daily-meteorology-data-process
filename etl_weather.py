@@ -21,6 +21,8 @@ def fetch_weather_data():
     
     return df
 
+    print(df.head())
+
 def transform_weather_data(df):
     # İş Kuralı: Tarih sütununu datetime tipine çevir ve ekstra kolon ekle
     df['datetime'] = pd.to_datetime(df['datetime'])
